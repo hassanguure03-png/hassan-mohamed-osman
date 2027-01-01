@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  description     String
+  longDescription String?
+  category        String?
+  year            Int?
+  role            String?
+  featured        Boolean        @default(false)
+  placeholder     Boolean        @default(false)
+  thumbnail       String?
+  thumbnailAlt    String         @default("")
+  thumbnailWidth  Int            @default(1600)
+  thumbnailHeight Int            @default(1000)
+  technologies    String[]
+  liveUrl         String?
+  githubUrl       String?
+  /// Problem, solution, features and so on. Shape: caseStudySchema in src/lib/project-types.ts
+  caseStudy       Json           @default("{}")
+  order           Int            @default(0)
+  images          ProjectImage[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([order])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  image     String
+  alt       String
+  width     Int     @default(1600)
+  height    Int     @default(1000)
+  order     Int     @default(0)
+
+  @@index([projectId, order])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}

@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Design tokens. Change the brand here and it changes everywhere.
+ *   brand  #5B1A03  buttons, active states, links, focus, the contact section
+ *   ember  #EE7022  highlights and CTAs on dark; too light for small text on white
+ *   ink    derived from brand, dark enough for body copy
+ */
+:root {
+  --brand: #5b1a03;
+  --brand-deep: #2b0c01;
+  --ember: #ee7022;
+  --ink: #1f0e07;
+  --ink-soft: #675d58;
+  --paper: #ffffff;
+  --mist: #f6f5f4;
+  --line: #e2dfdd;
+
+  --radius: 0.75rem;
+  --background: var(--mist);
+  --foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --border: var(--line);
+  --input: #8b817c;
+  --ring: var(--brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-ember: var(--ember);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  --shadow-frame: 0 1px 2px rgb(31 14 7 / 0.08), 0 18px 40px -18px rgb(31 14 7 / 0.35);
+
+  --text-hero: clamp(3.5rem, min(9vw, 15.5svh), 8.5rem);
+  --text-hero--line-height: 0.88;
+  --text-hero--letter-spacing: -0.05em;
+  --text-display: clamp(2.75rem, 6vw, 5.5rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(1.5rem, 2.4vw, 2.125rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 10vw, 9.5rem);
+}
+
+@utility font-display {
+  font-weight: 700;
+}
+
+/* Deep brown where the text sits, opening into orange behind the portrait. */
+@utility hero-gradient {
+  background:
+    radial-gradient(ellipse 95% 62% at 50% 100% in oklab, #ff9a4d, var(--ember) 32%, rgb(238 112 34 / 0) 100%),
+    linear-gradient(180deg in oklab, var(--brand-deep), var(--brand) 62%, #a53c0c);
+
+  @media (width >= 48rem) {
+    background:
+      radial-gradient(ellipse 48% 100% at 76% 72% in oklab, #ff9a4d, var(--ember) 34%, rgb(238 112 34 / 0) 100%),
+      linear-gradient(100deg in oklab, var(--brand-deep), var(--brand) 48%, #b5450f);
+  }
+}
+
+@utility on-dark {
+  --ring: #fff;
+  --background: var(--brand);
+}
+
+/* Inline text link: underline thickens rather than fading in. */
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness 150ms ease-out;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/*
+ * Motion. Everything is CSS, and everything is visible without it:
+ * the hidden start states only exist inside the no-preference query.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .stand {
+    animation: stand 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms both;
+  }
+  .marquee {
+    animation: marquee 45s linear infinite;
+  }
+  [data-paused] .marquee,
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes stand {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Accordion panels slide open where the browser supports it, and simply open elsewhere. */
+details {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition:
+      block-size 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 350ms allow-discrete;
+  }
+}

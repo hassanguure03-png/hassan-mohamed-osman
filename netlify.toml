@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Named here because builds uploaded without Git do not add it on their own. Without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
